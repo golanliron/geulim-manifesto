@@ -54,7 +54,7 @@ function sheet_() {
 
 /* ===== מסיבת חנוכה 10.12 · גיליון נפרד ===== */
 var HNK_TITLE = 'מסיבת חנוכה גאולים 10.12 · אישורי הגעה';
-var HNK_HEADERS = ['תאריך רישום', 'שם מלא', 'כיתה', 'כמה תהיו'];
+var HNK_HEADERS = ['תאריך רישום', 'שם מלא', 'טלפון', 'כיתות', 'כמה מגיעים'];
 
 function hnkSheet_() {
   var props = PropertiesService.getScriptProperties();
@@ -67,6 +67,10 @@ function hnkSheet_() {
     props.setProperty('HNK_SHEET_ID', ss.getId());
   }
   var sh = ss.getSheets()[0];
+  // כותרות ישנות בגיליון ריק: לנקות ולבנות מחדש
+  if (sh.getLastRow() === 1 && String(sh.getRange(1, 3).getValue()) !== HNK_HEADERS[2]) {
+    sh.clear();
+  }
   if (sh.getLastRow() === 0) {
     sh.setName('אישורי הגעה');
     sh.appendRow(HNK_HEADERS);
@@ -76,8 +80,9 @@ function hnkSheet_() {
     sh.setRightToLeft(true);
     sh.setColumnWidth(1, 150);
     sh.setColumnWidth(2, 200);
-    sh.setColumnWidth(3, 90);
-    sh.setColumnWidth(4, 90);
+    sh.setColumnWidth(3, 130);
+    sh.setColumnWidth(4, 140);
+    sh.setColumnWidth(5, 110);
   }
   return sh;
 }
@@ -86,7 +91,7 @@ function hnkCounts_() {
   var sh = hnkSheet_();
   var last = sh.getLastRow();
   if (last < 2) return { families: 0, people: 0 };
-  var vals = sh.getRange(2, 4, last - 1, 1).getValues();
+  var vals = sh.getRange(2, 5, last - 1, 1).getValues();
   var people = 0;
   vals.forEach(function (r) { people += Number(r[0]) || 0; });
   return { families: last - 1, people: people };
@@ -94,15 +99,17 @@ function hnkCounts_() {
 
 function hnkPost_(p) {
   var name = String(p.name || '').trim();
+  var phone = String(p.phone || '').trim();
   var count = Math.max(1, Math.min(30, Number(p.count) || 0));
-  if (!name || !Number(p.count)) return json_({ ok: false, error: 'missing name or count' });
+  if (!name || !phone || !Number(p.count)) return json_({ ok: false, error: 'missing name, phone or count' });
   var lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
     hnkSheet_().appendRow([
       Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm'),
       name,
-      String(p.grade || '').trim(),
+      "'" + phone,
+      String(p.grades || p.grade || '').trim(),
       count
     ]);
   } finally {

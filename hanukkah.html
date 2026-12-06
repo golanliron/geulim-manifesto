@@ -34,25 +34,48 @@ img{max-width:100%;display:block}
 .hero{text-align:center;padding:34px 0 10px}
 .logo{width:150px;margin:0 auto 30px}
 h1{font-family:var(--head);font-weight:700;font-size:clamp(46px,9vw,76px);line-height:1.02;color:var(--navy)}
-h1 span{display:block;color:var(--olive)}
-.invite{font-size:clamp(18px,2.4vw,21px);line-height:1.6;margin:18px auto 0;max-width:24em}
+h1 .t1,h1 .t2{display:block;white-space:nowrap}
+h1 .t2{color:var(--olive)}
+.invite{white-space:nowrap;font-size:clamp(11px,3.7vw,22px);line-height:1.6;margin:18px auto 0}
 
 /* פרטים */
-.info{margin:34px auto 0;background:var(--white);border-radius:60px 14px 14px 14px;box-shadow:var(--shadow);padding:10px 26px;text-align:start}
-.row{display:flex;align-items:center;gap:16px;padding:16px 0}
-.row+.row{border-top:1px solid var(--line)}
+.info{margin:34px auto 0;background:var(--white);border-radius:60px 14px 14px 14px;box-shadow:var(--shadow);padding:26px 10px 24px;
+  display:grid;grid-template-columns:repeat(3,1fr)}
+.cell{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 8px}
+.cell+.cell{border-inline-start:1px solid var(--line)}
 .leaf{width:44px;height:44px;flex:0 0 auto;border-radius:0 18px 0 18px;display:grid;place-items:center;color:var(--white)}
 .leaf svg{width:22px;height:22px}
+.info .leaf{width:58px;height:58px;border-radius:0 22px 0 22px;margin-bottom:12px}
+.info .leaf svg{width:30px;height:30px}
 .l-red{background:var(--red)} .l-olive{background:var(--olive)} .l-blue{background:var(--blue)}
-.row b{font-family:var(--head);font-weight:700;font-size:clamp(20px,2.6vw,24px);line-height:1.2}
-.row b em{font-style:normal;color:var(--gold)}
+.cell small{font-size:clamp(14px,1.8vw,16px);font-weight:500;color:var(--muted);line-height:1.3}
+.cell b{font-family:var(--head);font-weight:700;font-size:clamp(26px,4.4vw,36px);line-height:1.1;color:var(--navy);white-space:nowrap}
+.cell em{font-style:normal;font-family:var(--head);font-weight:700;font-size:clamp(14px,1.9vw,17px);color:var(--gold);margin-top:4px}
 
 /* מה יהיה */
-.what{padding:46px 0 10px;text-align:center}
-.tags{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.tags li{list-style:none;display:inline-flex;align-items:center;gap:9px;background:var(--white);border:1px solid var(--line);border-radius:60px;padding:8px 18px;font-weight:500;font-size:17px}
-.tags li i{width:12px;height:12px;border-radius:0 6px 0 6px}
-.more{margin-top:24px;font-family:var(--head);font-weight:700;font-size:clamp(20px,2.6vw,24px);line-height:1.35}
+.what{padding:54px 0 10px;text-align:center}
+.wide{max-width:940px;margin:0 auto;padding:0 20px}
+.stations{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.stn{--c:var(--navy);flex:1 1 0;min-width:150px;max-width:176px;background:var(--white);border-radius:0 34px 0 34px;box-shadow:var(--shadow);
+  padding:24px 12px 22px;display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;overflow:hidden}
+.stn::after{content:'';position:absolute;inset:auto 0 0 0;height:5px;background:var(--c)}
+.stn .leaf{width:60px;height:60px;border-radius:0 24px 0 24px;background:var(--c)}
+.stn .leaf svg{width:32px;height:32px}
+.stn b{font-family:var(--head);font-weight:700;font-size:19px;line-height:1.2;color:var(--navy)}
+.s1{--c:var(--red)} .s2{--c:var(--olive)} .s3{--c:var(--blue)} .s4{--c:var(--gold)} .s5{--c:var(--sky)}
+.extra{max-width:580px;margin:26px auto 0;justify-content:center;background:var(--navy);color:var(--white);border-radius:50px 14px 14px 14px;padding:24px 26px;
+  display:flex;align-items:center;gap:20px;text-align:start}
+.extra .ics{display:flex;gap:8px;flex:0 0 auto}
+.extra .ics span{width:46px;height:46px;border-radius:0 18px 0 18px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:var(--stone)}
+.extra .ics svg{width:26px;height:26px}
+.extra p{font-family:var(--head);font-weight:700;font-size:clamp(19px,2.4vw,23px);line-height:1.35}
+@media (max-width:560px){
+  .stations{gap:10px}
+  .stn{flex:0 0 calc(50% - 5px);max-width:none;min-width:0;padding:20px 8px 18px;gap:10px}
+  .stn b{font-size:17px}
+  .stn .leaf{width:52px;height:52px}.stn .leaf svg{width:28px;height:28px}
+  .extra{flex-direction:column;text-align:center;gap:14px;padding:22px 18px;border-radius:40px 12px 12px 12px}
+}
 
 /* טופס */
 .rsvp{padding:46px 0 60px}
@@ -62,6 +85,7 @@ h1 span{display:block;color:var(--olive)}
 .f>label,.f>.lbl{display:block;font-weight:700;font-size:16px;margin-bottom:8px}
 .f input[type=text]{width:100%;font:inherit;font-size:18px;color:var(--navy);background:var(--cream);border:2px solid #E7E1D2;border-radius:14px;padding:12px 16px;outline:none;transition:border-color .15s,background .15s}
 .f input[type=text]:focus{border-color:var(--olive);background:#fff}
+.hint{font-weight:400;font-size:14px;color:var(--muted);margin-inline-start:6px}
 .grades{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
 .grades input{position:absolute;top:0;inset-inline-start:0;width:1px;height:1px;opacity:0;pointer-events:none}
 .grades label{display:grid;place-items:center;height:50px;border-radius:0 16px 0 16px;background:var(--cream);border:2px solid #E7E1D2;font-family:var(--head);font-weight:700;font-size:21px;cursor:pointer;transition:all .15s}
@@ -88,7 +112,9 @@ footer{text-align:center;padding:18px 20px 26px;font-size:15px;color:var(--muted
 
 @media (max-width:440px){
   .logo{width:120px;margin-bottom:24px}
-  .info{padding:6px 18px;border-radius:44px 12px 12px 12px}
+  .info{padding:20px 4px 18px;border-radius:40px 12px 12px 12px}
+  .cell{padding:0 4px}
+  .info .leaf{width:48px;height:48px;border-radius:0 18px 0 18px}.info .leaf svg{width:25px;height:25px}
   .card{padding:26px 16px 20px;border-radius:44px 12px 12px 12px}
   .grades{gap:6px}.grades label{height:46px;font-size:19px}
 }
@@ -102,36 +128,63 @@ footer{text-align:center;padding:18px 20px 26px;font-size:15px;color:var(--muted
   <section class="hero">
     <div class="col">
       <img class="logo" src="brand/assets/events/hanukkah/logo-geulim.png" alt="בית הספר גאולים">
-      <h1>כל האור הזה<span>הוא שלנו</span></h1>
+      <h1><span class="t1">כל האור הזה</span><span class="t2">הוא שלנו</span></h1>
       <p class="invite">קהילת הורי גאולים מזמינה לחגיגת חנוכה משפחתית בגאולים</p>
 
       <div class="info">
-        <div class="row">
-          <span class="leaf l-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span>
-          <b>יום חמישי, 10.12 · <em>נר שביעי</em></b>
+        <div class="cell">
+          <span class="leaf l-red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13.2c1.2 1.4 1.3 2.4.8 3.2a1 1 0 0 1-1.6 0c-.5-.8-.4-1.8.8-3.2Z" fill="currentColor" stroke="none"/><path d="M12 17.4v1.6"/></svg></span>
+          <small>יום חמישי</small>
+          <b>10.12</b>
+          <em>נר שביעי</em>
         </div>
-        <div class="row">
-          <span class="leaf l-olive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
-          <b>החל מהשעה 17:00</b>
+        <div class="cell">
+          <span class="leaf l-olive" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h-4"/></svg></span>
+          <small>החל מהשעה</small>
+          <b>17:00</b>
         </div>
-        <div class="row">
-          <span class="leaf l-blue"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7Zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5Z"/></svg></span>
-          <b>בית הספר גאולים</b>
+        <div class="cell">
+          <span class="leaf l-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/><path d="M8.5 12.5h.01M15.5 12.5h.01"/></svg></span>
+          <small>בית הספר</small>
+          <b>גאולים</b>
         </div>
       </div>
     </div>
   </section>
 
   <section class="what">
-    <div class="col">
-      <ul class="tags">
-        <li><i style="background:var(--red)"></i>סדנת פנסים</li>
-        <li><i style="background:var(--olive)"></i>משחקי אור ומהירות</li>
-        <li><i style="background:var(--blue)"></i>חץ וקשת</li>
-        <li><i style="background:var(--gold)"></i>משחקי חשיבה ואסטרטגיה</li>
-        <li><i style="background:var(--sky)"></i>משחקי עץ ענקיים</li>
-      </ul>
-      <p class="more">שירי חנוכה, הדלקת נרות משותפת<br>וכמובן, סופגניות!</p>
+    <div class="wide">
+      <div class="stations">
+        <div class="stn s1">
+          <span class="leaf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5M12 3v2.5"/><path d="M7.5 8 9 5.5h6L16.5 8"/><rect x="7" y="8" width="10" height="11" rx="2"/><path d="M6 21h12"/><path d="M12 10.8c1.4 1.6 1.6 2.8 1 3.8a1.2 1.2 0 0 1-2 0c-.6-1-.4-2.2 1-3.8Z" fill="currentColor" stroke="none"/></svg></span>
+          <b>סדנת פנסים</b>
+        </div>
+        <div class="stn s2">
+          <span class="leaf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5 6 13.5h5.5l-1 8 7.5-11h-5.5z" fill="currentColor" fill-opacity=".25"/></svg></span>
+          <b>משחקי אור ומהירות</b>
+        </div>
+        <div class="stn s3">
+          <span class="leaf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c5.5 2.5 8.5 5.8 8.5 9S12.5 18.5 7 21"/><path d="M7 3v18" stroke-width="1.3"/><path d="M3 12h18"/><path d="M18 9l3 3-3 3"/><path d="M3 12 1.8 10.2M3 12l-1.2 1.8"/></svg></span>
+          <b>חץ וקשת</b>
+        </div>
+        <div class="stn s4">
+          <span class="leaf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2.5"/><path d="M9.5 9.5h5"/><path d="M10.2 9.5 9 17h6l-1.2-7.5"/><path d="M6.5 20.5h11l-1-3.5h-9z"/></svg></span>
+          <b>משחקי חשיבה ואסטרטגיה</b>
+        </div>
+        <div class="stn s5">
+          <span class="leaf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="12.5" width="9" height="8.5" rx="1"/><rect x="12.5" y="12.5" width="9" height="8.5" rx="1"/><rect x="7.5" y="3.5" width="9" height="9" rx="1"/></svg></span>
+          <b>משחקי עץ ענקיים</b>
+        </div>
+      </div>
+
+      <div class="extra">
+        <div class="ics" aria-hidden="true">
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="10" width="5" height="11" rx="1"/><path d="M12 2.5c2 2.3 2.3 4 1.4 5.3a1.7 1.7 0 0 1-2.8 0C9.7 6.5 10 4.8 12 2.5Z" fill="currentColor" stroke="none"/></svg></span>
+          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="13" rx="9" ry="7"/><path d="M4 11.5c2.5-2.6 13.5-2.6 16 0"/><path d="M8 8.6l.8 1M12 8l0 1.2M16 8.6l-.8 1"/><circle cx="12" cy="13.5" r="1.6" fill="currentColor"/></svg></span>
+        </div>
+        <p>שירי חנוכה, הדלקת נרות משותפת<br>וכמובן, סופגניות!</p>
+      </div>
     </div>
   </section>
 
@@ -145,18 +198,22 @@ footer{text-align:center;padding:18px 20px 26px;font-size:15px;color:var(--muted
             <input type="text" id="name" autocomplete="name" required>
           </div>
           <div class="f">
-            <span class="lbl" id="gl">כיתה</span>
-            <div class="grades" role="radiogroup" aria-labelledby="gl">
-              <input type="radio" name="grade" id="g1" value="א׳"><label for="g1">א׳</label>
-              <input type="radio" name="grade" id="g2" value="ב׳"><label for="g2">ב׳</label>
-              <input type="radio" name="grade" id="g3" value="ג׳"><label for="g3">ג׳</label>
-              <input type="radio" name="grade" id="g4" value="ד׳"><label for="g4">ד׳</label>
-              <input type="radio" name="grade" id="g5" value="ה׳"><label for="g5">ה׳</label>
-              <input type="radio" name="grade" id="g6" value="ו׳"><label for="g6">ו׳</label>
+            <label for="phone">טלפון</label>
+            <input type="text" id="phone" inputmode="tel" autocomplete="tel" required>
+          </div>
+          <div class="f">
+            <span class="lbl" id="gl">כיתה <small class="hint">אפשר לסמן כמה, לאחים</small></span>
+            <div class="grades" role="group" aria-labelledby="gl">
+              <input type="checkbox" name="grade" id="g1" value="א׳"><label for="g1">א׳</label>
+              <input type="checkbox" name="grade" id="g2" value="ב׳"><label for="g2">ב׳</label>
+              <input type="checkbox" name="grade" id="g3" value="ג׳"><label for="g3">ג׳</label>
+              <input type="checkbox" name="grade" id="g4" value="ד׳"><label for="g4">ד׳</label>
+              <input type="checkbox" name="grade" id="g5" value="ה׳"><label for="g5">ה׳</label>
+              <input type="checkbox" name="grade" id="g6" value="ו׳"><label for="g6">ו׳</label>
             </div>
           </div>
           <div class="f">
-            <span class="lbl" id="cl">כמה תהיו</span>
+            <span class="lbl" id="cl">כמה תגיעו <small class="hint">כולל מבוגרים וילדים</small></span>
             <div class="step" role="group" aria-labelledby="cl">
               <button type="button" id="plus" aria-label="עוד אחד">+</button>
               <output id="count" aria-live="polite">2</output>
@@ -191,11 +248,14 @@ footer{text-align:center;padding:18px 20px 26px;font-size:15px;color:var(--muted
   var f=document.getElementById('f'),err=document.getElementById('err'),btn=document.getElementById('send'),nameEl=document.getElementById('name');
   f.onsubmit=function(ev){
     ev.preventDefault();err.textContent='';
-    var name=nameEl.value.trim(),gr=f.querySelector('input[name=grade]:checked');
+    var phoneEl=document.getElementById('phone');
+    var name=nameEl.value.trim(),phone=phoneEl.value.trim();
+    var grs=[].slice.call(f.querySelectorAll('input[name=grade]:checked')).map(function(i){return i.value;});
     if(!name){err.textContent='נא למלא שם מלא';nameEl.focus();return;}
-    if(!gr){err.textContent='נא לבחור כיתה';return;}
+    if(phone.replace(/\D/g,'').length<9){err.textContent='נא למלא מספר טלפון';phoneEl.focus();return;}
+    if(!grs.length){err.textContent='נא לבחור כיתה';return;}
     btn.disabled=true;btn.textContent='שולחים...';
-    fetch(URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({form:'hanukkah',name:name,grade:gr.value,count:String(n)})})
+    fetch(URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({form:'hanukkah',name:name,phone:phone,grades:grs.join(', '),count:String(n)})})
       .then(function(){document.getElementById('card').classList.add('done');})
       .catch(function(){btn.disabled=false;btn.textContent='שליחה';err.textContent='משהו לא עבד. אפשר לנסות שוב?';});
   };
