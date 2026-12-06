@@ -52,9 +52,69 @@ function sheet_() {
   return sh;
 }
 
+/* ===== מסיבת חנוכה 10.12 · גיליון נפרד ===== */
+var HNK_TITLE = 'מסיבת חנוכה גאולים 10.12 · אישורי הגעה';
+var HNK_HEADERS = ['תאריך רישום', 'שם מלא', 'כיתה', 'כמה תהיו'];
+
+function hnkSheet_() {
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty('HNK_SHEET_ID');
+  var ss;
+  if (id) {
+    ss = SpreadsheetApp.openById(id);
+  } else {
+    ss = SpreadsheetApp.create(HNK_TITLE);
+    props.setProperty('HNK_SHEET_ID', ss.getId());
+  }
+  var sh = ss.getSheets()[0];
+  if (sh.getLastRow() === 0) {
+    sh.setName('אישורי הגעה');
+    sh.appendRow(HNK_HEADERS);
+    sh.getRange(1, 1, 1, HNK_HEADERS.length)
+      .setFontWeight('bold').setBackground('#123F69').setFontColor('#FFFFFF');
+    sh.setFrozenRows(1);
+    sh.setRightToLeft(true);
+    sh.setColumnWidth(1, 150);
+    sh.setColumnWidth(2, 200);
+    sh.setColumnWidth(3, 90);
+    sh.setColumnWidth(4, 90);
+  }
+  return sh;
+}
+
+function hnkCounts_() {
+  var sh = hnkSheet_();
+  var last = sh.getLastRow();
+  if (last < 2) return { families: 0, people: 0 };
+  var vals = sh.getRange(2, 4, last - 1, 1).getValues();
+  var people = 0;
+  vals.forEach(function (r) { people += Number(r[0]) || 0; });
+  return { families: last - 1, people: people };
+}
+
+function hnkPost_(p) {
+  var name = String(p.name || '').trim();
+  var count = Math.max(1, Math.min(30, Number(p.count) || 0));
+  if (!name || !Number(p.count)) return json_({ ok: false, error: 'missing name or count' });
+  var lock = LockService.getScriptLock();
+  lock.waitLock(20000);
+  try {
+    hnkSheet_().appendRow([
+      Utilities.formatDate(new Date(), 'Asia/Jerusalem', 'dd/MM/yyyy HH:mm'),
+      name,
+      String(p.grade || '').trim(),
+      count
+    ]);
+  } finally {
+    lock.releaseLock();
+  }
+  return json_({ ok: true });
+}
+
 function doPost(e) {
   try {
     var p = (e && e.parameter) ? e.parameter : {};
+    if (p.form === 'hanukkah') return hnkPost_(p);
     var parent = String(p.parent || '').trim();
     var phone = String(p.phone || '').trim();
     if (!parent || !phone) return json_({ ok: false, error: 'missing parent or phone' });
@@ -106,6 +166,22 @@ function counts_() {
 
 function doGet(e) {
   var mode = (e && e.parameter) ? (e.parameter.mode || '') : '';
+  if (mode === 'hnk_counts') {
+    try {
+      var hc = hnkCounts_();
+      return json_({ ok: true, families: hc.families, people: hc.people });
+    } catch (err) {
+      return json_({ ok: false, error: String(err) });
+    }
+  }
+  if (mode === 'hnk_sheet') {
+    if ((e.parameter.key || '') !== CLEAR_KEY) return json_({ ok: false, error: 'bad key' });
+    try {
+      return json_({ ok: true, url: hnkSheet_().getParent().getUrl() });
+    } catch (err) {
+      return json_({ ok: false, error: String(err) });
+    }
+  }
   if (mode === 'counts') {
     try {
       var c = counts_();
