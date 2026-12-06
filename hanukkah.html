@@ -125,6 +125,17 @@ footer{text-align:center;padding:18px 20px 26px;font-size:15px;color:var(--muted
   .card{padding:26px 16px 20px;border-radius:44px 12px 12px 12px}
   .grades{gap:6px}.grades label{height:46px;font-size:19px}
 }
+
+
+/* מעבר שפה */
+.lang{position:absolute;top:14px;inset-inline-end:14px;z-index:5;display:inline-flex;gap:2px;padding:3px;border-radius:999px;
+  background:rgba(255,255,255,.88);border:1px solid var(--line);box-shadow:0 4px 14px rgba(18,63,105,.10)}
+.lang a,.lang span{display:block;padding:5px 12px;border-radius:999px;text-decoration:none;font-family:'Rubik','Noto Sans Ethiopic',sans-serif;
+  font-size:13px;font-weight:700;line-height:1.3;color:var(--muted);white-space:nowrap}
+.lang a:hover{color:var(--navy);background:rgba(18,63,105,.06)}
+.lang span{background:var(--navy);color:#fff}
+@media (max-width:440px){.lang{top:10px;inset-inline-end:10px}.lang a,.lang span{padding:4px 9px;font-size:12px}.hero{padding-top:52px}}
+[dir=ltr] .step{flex-direction:row-reverse;justify-content:flex-end}
 </style>
 </head>
 <body>
@@ -142,7 +153,8 @@ footer{text-align:center;padding:18px 20px 26px;font-size:15px;color:var(--muted
 
 <main>
   <section class="hero">
-      <svg class="hero-bg" viewBox="0 0 600 340" aria-hidden="true">
+      <nav class="lang" aria-label="language"><span aria-current="true">עברית</span><a href="hanukkah-en.html" hreflang="en">English</a><a href="hanukkah-ti.html" hreflang="ti">ትግርኛ</a></nav>
+            <svg class="hero-bg" viewBox="0 0 600 340" aria-hidden="true">
         <defs><radialGradient id="gw"><stop offset="0" stop-color="#F4C44E" stop-opacity=".22"/><stop offset="1" stop-color="#F4C44E" stop-opacity="0"/></radialGradient></defs>
         <ellipse cx="300" cy="120" rx="300" ry="150" fill="url(#gw)"/>
         <g fill="none" stroke="#D8BB7C" stroke-width="7" stroke-linecap="round" opacity=".22">

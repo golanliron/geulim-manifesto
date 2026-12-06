@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>All This Light Is Ours · Hanukkah at Geulim</title>
+<meta name="description" content="The Geulim parents' community invites you to a family Hanukkah celebration at Geulim. Thursday, December 10, seventh candle, from 17:00, Geulim School.">
+<meta property="og:title" content="All This Light Is Ours · Hanukkah at Geulim">
+<meta property="og:description" content="Thursday, Dec 10 · Seventh candle · From 17:00 · Geulim School">
+<meta property="og:image" content="https://www.geuli.co.il/brand/assets/events/hanukkah/hanukkah-2026-poster.jpg">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<link rel="icon" href="brand/assets/events/hanukkah/logo-geulim.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700&family=Fredoka:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#123F69; --blue:#196F9C; --sky:#70A9CA; --olive:#7A8952; --olive-d:#66753F;
+  --stone:#D8BB7C; --gold:#A8873F; --red:#D2452F; --cream:#F8F6F0; --white:#fff;
+  --muted:#5A6A78; --line:rgba(18,63,105,.12);
+  --shadow:0 1px 2px rgba(18,63,105,.05),0 10px 30px rgba(18,63,105,.10);
+  --head:'Fredoka','Rubik',sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:'Rubik',sans-serif;background:var(--cream);color:var(--navy);line-height:1.7;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+.col{max-width:620px;margin:0 auto;padding:0 20px}
+.mosaic{height:14px;background:url(brand/assets/events/hanukkah/mosaic.png) center/auto 100% repeat-x}
+
+/* פתיחה */
+.hero{text-align:center;padding:34px 0 10px}
+.logo{width:150px;margin:0 auto 30px}
+h1{font-family:var(--head);font-weight:700;font-size:clamp(46px,9vw,76px);line-height:1.02;color:var(--navy)}
+h1 .t1,h1 .t2{display:block;white-space:nowrap}
+h1 .t2{color:var(--olive)}
+.invite{white-space:nowrap;font-size:clamp(11px,3.7vw,22px);line-height:1.6;margin:18px auto 0}
+
+/* פרטים */
+.info{margin:34px auto 0;background:var(--white);border-radius:60px 14px 14px 14px;box-shadow:var(--shadow);padding:26px 10px 24px;
+  display:grid;grid-template-columns:repeat(3,1fr)}
+.cell{display:flex;flex-direction:column;align-items:center;text-align:center;padding:0 8px}
+.cell+.cell{border-inline-start:1px solid var(--line)}
+.leaf{width:44px;height:44px;flex:0 0 auto;border-radius:0 18px 0 18px;display:grid;place-items:center;color:var(--white)}
+.leaf svg{width:22px;height:22px}
+.l-olive{background:var(--olive)}
+.ic{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
+.ic svg{width:26px;height:26px}
+.info .ic{margin-bottom:10px}
+.t-red{background:#FBEAE6;color:var(--red)} .t-olive{background:#EEF0E3;color:var(--olive)} .t-blue{background:#E4EEF4;color:var(--blue)}
+.t-gold{background:#F6EFDD;color:var(--gold)} .t-sky{background:#E8F1F6;color:#4C88AA}
+.cell small{font-size:clamp(14px,1.8vw,16px);font-weight:500;color:var(--muted);line-height:1.3}
+.cell b{font-family:var(--head);font-weight:700;font-size:clamp(26px,4.4vw,36px);line-height:1.1;color:var(--navy);white-space:nowrap}
+.cell em{font-style:normal;font-family:var(--head);font-weight:700;font-size:clamp(14px,1.9vw,17px);color:var(--gold);margin-top:4px}
+
+/* מה יהיה */
+.what{padding:30px 0 10px;text-align:center}
+.wide{max-width:800px;margin:0 auto;padding:0 20px}
+.stations{background:var(--white);border-radius:60px 14px 14px 14px;box-shadow:var(--shadow);padding:26px 10px 24px;
+  display:grid;grid-template-columns:repeat(5,1fr)}
+.stn{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 8px;text-align:center}
+.stn+.stn{border-inline-start:1px solid var(--line)}
+.stn b{font-weight:500;font-size:16.5px;line-height:1.35;color:var(--navy)}
+.extra{margin:30px auto 0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.extra .ics{display:flex;gap:8px}
+.extra .ics .ic{width:42px;height:42px}.extra .ics svg{width:22px;height:22px}
+.extra p{font-family:var(--head);font-weight:700;font-size:clamp(20px,2.6vw,24px);line-height:1.35;color:var(--navy)}
+@media (max-width:620px){
+  .stations{grid-template-columns:repeat(6,1fr);row-gap:22px;padding:24px 8px 22px;border-radius:44px 12px 12px 12px}
+  .stn{grid-column:span 2}
+  .stn:nth-child(4){grid-column:2 / span 2}
+  .stn+.stn{border:0}
+  .stn b{font-size:15px}
+}
+
+/* חנוכה ברקע */
+.bgpat{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero{position:relative;overflow:hidden}
+.hero .col{position:relative;z-index:1}
+.hero-bg{position:absolute;z-index:0;left:50%;top:150px;transform:translateX(-50%);width:min(760px,104%);pointer-events:none}
+.hero-bg .fl{animation:fl 2.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes fl{from{transform:scale(1)}to{transform:scale(.92,1.08)}}
+@media (prefers-reduced-motion:reduce){.hero-bg .fl{animation:none}}
+
+/* טופס */
+.rsvp{padding:46px 0 60px}
+.card{background:var(--white);border-radius:60px 14px 14px 14px;box-shadow:var(--shadow);padding:30px 26px 26px}
+.card h2{font-family:var(--head);font-weight:700;font-size:32px;line-height:1.1;margin-bottom:22px;text-align:center}
+.f{margin-bottom:20px}
+.f>label,.f>.lbl{display:block;font-weight:700;font-size:16px;margin-bottom:8px}
+.f input[type=text]{width:100%;font:inherit;font-size:18px;color:var(--navy);background:var(--cream);border:2px solid #E7E1D2;border-radius:14px;padding:12px 16px;outline:none;transition:border-color .15s,background .15s}
+.f input[type=text]:focus{border-color:var(--olive);background:#fff}
+.hint{font-weight:400;font-size:14px;color:var(--muted);margin-inline-start:6px}
+.grades{position:relative;display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.grades input{position:absolute;top:0;inset-inline-start:0;width:1px;height:1px;opacity:0;pointer-events:none}
+.grades label{display:grid;place-items:center;height:50px;border-radius:0 16px 0 16px;background:var(--cream);border:2px solid #E7E1D2;font-family:var(--head);font-weight:700;font-size:21px;cursor:pointer;transition:all .15s}
+.grades input:checked+label{background:var(--navy);border-color:var(--navy);color:var(--white)}
+.grades input:focus-visible+label{outline:3px solid var(--stone);outline-offset:2px}
+.step{display:flex;align-items:center;gap:14px}
+.step button{width:50px;height:50px;border-radius:50%;border:2px solid #E7E1D2;background:var(--cream);font:inherit;font-size:26px;font-weight:700;color:var(--navy);cursor:pointer;line-height:1}
+.step button:hover{border-color:var(--olive)}
+.step output{min-width:56px;text-align:center;font-family:var(--head);font-weight:700;font-size:36px}
+.send{width:100%;margin-top:6px;font:inherit;font-weight:700;font-size:19px;color:var(--white);background:var(--olive);border:0;border-radius:60px;padding:15px;cursor:pointer;transition:background .15s}
+.send:hover{background:var(--olive-d)}
+.send:disabled{opacity:.6;cursor:wait}
+.err{color:var(--red);font-weight:700;font-size:15px;margin-top:10px;min-height:1.2em;text-align:center}
+.thanks{display:none;text-align:center;padding:6px 0}
+.thanks .leaf{width:64px;height:64px;margin:0 auto 14px;border-radius:0 26px 0 26px}
+.thanks .leaf svg{width:32px;height:32px}
+.thanks h3{font-family:var(--head);font-weight:700;font-size:30px;line-height:1.1}
+.thanks p{font-size:17px;color:var(--muted);margin-top:8px}
+.done .thanks{display:block}.done form{display:none}
+
+/* סוף */
+.city{height:90px;background:url(brand/assets/events/hanukkah/cityline.png) center bottom/auto 100% repeat-x;opacity:.25}
+footer{text-align:center;padding:18px 20px 26px;font-size:15px;color:var(--muted)}
+
+@media (max-width:440px){
+  .logo{width:120px;margin-bottom:24px}
+  .info{padding:20px 4px 18px;border-radius:40px 12px 12px 12px}
+  .cell{padding:0 4px}
+  .info .leaf{width:48px;height:48px;border-radius:0 18px 0 18px}.info .leaf svg{width:25px;height:25px}
+  .card{padding:26px 16px 20px;border-radius:44px 12px 12px 12px}
+  .grades{gap:6px}.grades label{height:46px;font-size:19px}
+}
+
+
+/* מעבר שפה */
+.lang{position:absolute;top:14px;inset-inline-end:14px;z-index:5;display:inline-flex;gap:2px;padding:3px;border-radius:999px;
+  background:rgba(255,255,255,.88);border:1px solid var(--line);box-shadow:0 4px 14px rgba(18,63,105,.10)}
+.lang a,.lang span{display:block;padding:5px 12px;border-radius:999px;text-decoration:none;font-family:'Rubik','Noto Sans Ethiopic',sans-serif;
+  font-size:13px;font-weight:700;line-height:1.3;color:var(--muted);white-space:nowrap}
+.lang a:hover{color:var(--navy);background:rgba(18,63,105,.06)}
+.lang span{background:var(--navy);color:#fff}
+@media (max-width:440px){.lang{top:10px;inset-inline-end:10px}.lang a,.lang span{padding:4px 9px;font-size:12px}.hero{padding-top:52px}}
+[dir=ltr] .step{flex-direction:row-reverse;justify-content:flex-end}
+.invite{white-space:normal;text-wrap:balance;max-width:26em;font-size:clamp(16px,2.4vw,21px)}
+</style>
+</head>
+<body>
+<svg class="bgpat" aria-hidden="true"><defs><pattern id="hp" width="300" height="300" patternUnits="userSpaceOnUse">
+  <g fill="none" stroke="#A8873F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".16">
+    <g transform="translate(24 40)"><path d="M0 44h60M30 44v12M20 56h20M6 44c0 8 48 8 48 0"/><path d="M4 26v18M12 26v18M20 26v18M30 18v26M40 26v18M48 26v18M56 26v18"/><path d="M30 8c3 4 3 6 0 8-3-2-3-4 0-8z"/></g>
+    <g transform="translate(200 30)"><path d="M14 0v8M2 8h24v18L14 40 2 26z"/><path d="M10 16h8"/></g>
+    <g transform="translate(70 190)"><ellipse cx="26" cy="20" rx="26" ry="18"/><path d="M4 16c8-8 36-8 44 0"/><circle cx="26" cy="20" r="4"/></g>
+    <g transform="translate(220 170)"><rect x="0" y="16" width="12" height="34" rx="2"/><path d="M6 2c4 5 4 8 0 11-4-3-4-6 0-11z"/></g>
+    <g transform="translate(160 120)"><path d="M8 0v16M0 8h16"/></g>
+    <g transform="translate(20 250)"><path d="M6 0v12M0 6h12"/></g>
+  </g></pattern></defs><rect width="100%" height="100%" fill="url(#hp)"/></svg>
+
+<div class="mosaic" aria-hidden="true"></div>
+
+<main>
+  <section class="hero">
+      <nav class="lang" aria-label="language"><a href="hanukkah.html" hreflang="he">עברית</a><span aria-current="true">English</span><a href="hanukkah-ti.html" hreflang="ti">ትግርኛ</a></nav>
+                  <svg class="hero-bg" viewBox="0 0 600 340" aria-hidden="true">
+        <defs><radialGradient id="gw"><stop offset="0" stop-color="#F4C44E" stop-opacity=".22"/><stop offset="1" stop-color="#F4C44E" stop-opacity="0"/></radialGradient></defs>
+        <ellipse cx="300" cy="120" rx="300" ry="150" fill="url(#gw)"/>
+        <g fill="none" stroke="#D8BB7C" stroke-width="7" stroke-linecap="round" opacity=".22">
+          <path d="M40 220h520"/><path d="M60 220c0 70 480 70 480 0"/><path d="M300 270v50M250 322h100"/>
+          <path d="M60 220V150M120 220V150M180 220V150M240 220V150M360 220V150M420 220V150M480 220V150M540 220V150M300 220V110"/>
+        </g>
+        <g fill="#F4C44E" opacity=".3">
+          <path class="fl" d="M300 70c10 13 11 22 0 30-11-8-10-17 0-30z"/>
+          <path class="fl" d="M540 110c9 12 10 20 0 27-10-7-9-15 0-27z"/><path class="fl" d="M480 110c9 12 10 20 0 27-10-7-9-15 0-27z"/>
+          <path class="fl" d="M420 110c9 12 10 20 0 27-10-7-9-15 0-27z"/><path class="fl" d="M360 110c9 12 10 20 0 27-10-7-9-15 0-27z"/>
+          <path class="fl" d="M240 110c9 12 10 20 0 27-10-7-9-15 0-27z"/><path class="fl" d="M180 110c9 12 10 20 0 27-10-7-9-15 0-27z"/>
+          <path class="fl" d="M120 110c9 12 10 20 0 27-10-7-9-15 0-27z"/>
+        </g>
+      </svg>
+    <div class="col">
+      <img class="logo" src="brand/assets/events/hanukkah/logo-geulim.png" alt="Geulim School">
+      <h1><span class="t1">All this light</span><span class="t2">is ours</span></h1>
+      <p class="invite">The Geulim parents' community invites you to a family Hanukkah celebration at Geulim</p>
+
+      <div class="info">
+        <div class="cell">
+          <span class="ic t-red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13.2c1.2 1.4 1.3 2.4.8 3.2a1 1 0 0 1-1.6 0c-.5-.8-.4-1.8.8-3.2Z" fill="currentColor" stroke="none"/><path d="M12 17.4v1.6"/></svg></span>
+          <small>Thursday</small>
+          <b>Dec 10</b>
+          <em>Seventh candle</em>
+        </div>
+        <div class="cell">
+          <span class="ic t-olive" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h-4"/></svg></span>
+          <small>Starting at</small>
+          <b>17:00</b>
+        </div>
+        <div class="cell">
+          <span class="ic t-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/><path d="M8.5 12.5h.01M15.5 12.5h.01"/></svg></span>
+          <small>School</small>
+          <b>Geulim</b>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="what">
+    <div class="wide">
+      <div class="stations">
+        <div class="stn">
+          <span class="ic t-red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5M12 3v2.5"/><path d="M7.5 8 9 5.5h6L16.5 8"/><rect x="7" y="8" width="10" height="11" rx="2"/><path d="M6 21h12"/><path d="M12 10.8c1.4 1.6 1.6 2.8 1 3.8a1.2 1.2 0 0 1-2 0c-.6-1-.4-2.2 1-3.8Z" fill="currentColor" stroke="none"/></svg></span>
+          <b>Lantern workshop</b>
+        </div>
+        <div class="stn">
+          <span class="ic t-olive" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5 6 13.5h5.5l-1 8 7.5-11h-5.5z" fill="currentColor" fill-opacity=".25"/></svg></span>
+          <b>Light and speed games</b>
+        </div>
+        <div class="stn">
+          <span class="ic t-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c5.5 2.5 8.5 5.8 8.5 9S12.5 18.5 7 21"/><path d="M7 3v18" stroke-width="1.3"/><path d="M3 12h18"/><path d="M18 9l3 3-3 3"/><path d="M3 12 1.8 10.2M3 12l-1.2 1.8"/></svg></span>
+          <b>Archery</b>
+        </div>
+        <div class="stn">
+          <span class="ic t-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2.5"/><path d="M9.5 9.5h5"/><path d="M10.2 9.5 9 17h6l-1.2-7.5"/><path d="M6.5 20.5h11l-1-3.5h-9z"/></svg></span>
+          <b>Thinking and strategy games</b>
+        </div>
+        <div class="stn">
+          <span class="ic t-sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="12.5" width="9" height="8.5" rx="1"/><rect x="12.5" y="12.5" width="9" height="8.5" rx="1"/><rect x="7.5" y="3.5" width="9" height="9" rx="1"/></svg></span>
+          <b>Giant wooden games</b>
+        </div>
+      </div>
+
+      <div class="extra">
+        <div class="ics" aria-hidden="true">
+          <span class="ic t-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span>
+          <span class="ic t-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="10" width="5" height="11" rx="1"/><path d="M12 2.5c2 2.3 2.3 4 1.4 5.3a1.7 1.7 0 0 1-2.8 0C9.7 6.5 10 4.8 12 2.5Z" fill="currentColor" stroke="none"/></svg></span>
+          <span class="ic t-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="13" rx="9" ry="7"/><path d="M4 11.5c2.5-2.6 13.5-2.6 16 0"/><path d="M8 8.6l.8 1M12 8l0 1.2M16 8.6l-.8 1"/><circle cx="12" cy="13.5" r="1.6" fill="currentColor"/></svg></span>
+        </div>
+        <p>Hanukkah songs, a shared candle lighting<br>and of course, sufganiyot!</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="rsvp" id="rsvp">
+    <div class="col">
+      <div class="card" id="card">
+        <form id="f" novalidate>
+          <h2>RSVP</h2>
+          <div class="f">
+            <label for="name">Full name</label>
+            <input type="text" id="name" autocomplete="name" required>
+          </div>
+          <div class="f">
+            <label for="phone">Phone</label>
+            <input type="text" id="phone" inputmode="tel" autocomplete="tel" required>
+          </div>
+          <div class="f">
+            <span class="lbl" id="gl">Grade <small class="hint">you can pick more than one, for siblings</small></span>
+            <div class="grades" role="group" aria-labelledby="gl">
+              <input type="checkbox" name="grade" id="g1" value="א׳"><label for="g1">1</label>
+              <input type="checkbox" name="grade" id="g2" value="ב׳"><label for="g2">2</label>
+              <input type="checkbox" name="grade" id="g3" value="ג׳"><label for="g3">3</label>
+              <input type="checkbox" name="grade" id="g4" value="ד׳"><label for="g4">4</label>
+              <input type="checkbox" name="grade" id="g5" value="ה׳"><label for="g5">5</label>
+              <input type="checkbox" name="grade" id="g6" value="ו׳"><label for="g6">6</label>
+            </div>
+          </div>
+          <div class="f">
+            <span class="lbl" id="cl">How many are coming <small class="hint">adults and children</small></span>
+            <div class="step" role="group" aria-labelledby="cl">
+              <button type="button" id="plus" aria-label="One more">+</button>
+              <output id="count" aria-live="polite">2</output>
+              <button type="button" id="minus" aria-label="One less">−</button>
+            </div>
+          </div>
+          <button class="send" id="send" type="submit">Send</button>
+          <p class="err" id="err" role="alert"></p>
+        </form>
+        <div class="thanks" role="status">
+          <span class="leaf l-olive"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>
+          <h3>Thank you, see you there!</h3>
+          <p>Thursday, Dec 10 · Seventh candle · From 17:00</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="city" aria-hidden="true"></div>
+</main>
+
+<div class="mosaic" aria-hidden="true"></div>
+<footer>Geulim Parents' Community</footer>
+
+<script>
+(function(){
+  var n=2,out=document.getElementById('count');
+  document.getElementById('plus').onclick=function(){if(n<20){n++;out.textContent=n;}};
+  document.getElementById('minus').onclick=function(){if(n>1){n--;out.textContent=n;}};
+
+  var URL='https://script.google.com/macros/s/AKfycbyO0QuVDkIRZL8NJAcO-0dbrZA0jZq6X2UL76zH35rvHdi1AV62DFsMLzzXtW-ViOZmxA/exec';
+  var f=document.getElementById('f'),err=document.getElementById('err'),btn=document.getElementById('send'),nameEl=document.getElementById('name');
+  f.onsubmit=function(ev){
+    ev.preventDefault();err.textContent='';
+    var phoneEl=document.getElementById('phone');
+    var name=nameEl.value.trim(),phone=phoneEl.value.trim();
+    var grs=[].slice.call(f.querySelectorAll('input[name=grade]:checked')).map(function(i){return i.value;});
+    if(!name){err.textContent='Please enter your full name';nameEl.focus();return;}
+    if(phone.replace(/\D/g,'').length<9){err.textContent='Please enter a phone number';phoneEl.focus();return;}
+    if(!grs.length){err.textContent='Please choose a grade';return;}
+    btn.disabled=true;btn.textContent='Sending...';
+    fetch(URL,{method:'POST',mode:'no-cors',body:new URLSearchParams({form:'hanukkah',lang:'en',name:name,phone:phone,grades:grs.join(', '),count:String(n)})})
+      .then(function(){document.getElementById('card').classList.add('done');})
+      .catch(function(){btn.disabled=false;btn.textContent='Send';err.textContent='Something went wrong. Please try again.';});
+  };
+})();
+</script>
+</body>
+</html>
