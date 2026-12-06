@@ -45,37 +45,44 @@ h1 .t2{color:var(--olive)}
 .cell+.cell{border-inline-start:1px solid var(--line)}
 .leaf{width:44px;height:44px;flex:0 0 auto;border-radius:0 18px 0 18px;display:grid;place-items:center;color:var(--white)}
 .leaf svg{width:22px;height:22px}
-.info .leaf{width:58px;height:58px;border-radius:0 22px 0 22px;margin-bottom:12px}
-.info .leaf svg{width:30px;height:30px}
-.l-red{background:var(--red)} .l-olive{background:var(--olive)} .l-blue{background:var(--blue)}
+.l-olive{background:var(--olive)}
+.ic{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;flex:0 0 auto}
+.ic svg{width:26px;height:26px}
+.info .ic{margin-bottom:10px}
+.t-red{background:#FBEAE6;color:var(--red)} .t-olive{background:#EEF0E3;color:var(--olive)} .t-blue{background:#E4EEF4;color:var(--blue)}
+.t-gold{background:#F6EFDD;color:var(--gold)} .t-sky{background:#E8F1F6;color:#4C88AA}
 .cell small{font-size:clamp(14px,1.8vw,16px);font-weight:500;color:var(--muted);line-height:1.3}
 .cell b{font-family:var(--head);font-weight:700;font-size:clamp(26px,4.4vw,36px);line-height:1.1;color:var(--navy);white-space:nowrap}
 .cell em{font-style:normal;font-family:var(--head);font-weight:700;font-size:clamp(14px,1.9vw,17px);color:var(--gold);margin-top:4px}
 
 /* מה יהיה */
-.what{padding:54px 0 10px;text-align:center}
-.wide{max-width:940px;margin:0 auto;padding:0 20px}
-.stations{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
-.stn{--c:var(--navy);flex:1 1 0;min-width:150px;max-width:176px;background:var(--white);border-radius:0 34px 0 34px;box-shadow:var(--shadow);
-  padding:24px 12px 22px;display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;overflow:hidden}
-.stn::after{content:'';position:absolute;inset:auto 0 0 0;height:5px;background:var(--c)}
-.stn .leaf{width:60px;height:60px;border-radius:0 24px 0 24px;background:var(--c)}
-.stn .leaf svg{width:32px;height:32px}
-.stn b{font-family:var(--head);font-weight:700;font-size:19px;line-height:1.2;color:var(--navy)}
-.s1{--c:var(--red)} .s2{--c:var(--olive)} .s3{--c:var(--blue)} .s4{--c:var(--gold)} .s5{--c:var(--sky)}
-.extra{max-width:580px;margin:26px auto 0;justify-content:center;background:var(--navy);color:var(--white);border-radius:50px 14px 14px 14px;padding:24px 26px;
-  display:flex;align-items:center;gap:20px;text-align:start}
-.extra .ics{display:flex;gap:8px;flex:0 0 auto}
-.extra .ics span{width:46px;height:46px;border-radius:0 18px 0 18px;background:rgba(255,255,255,.1);display:grid;place-items:center;color:var(--stone)}
-.extra .ics svg{width:26px;height:26px}
-.extra p{font-family:var(--head);font-weight:700;font-size:clamp(19px,2.4vw,23px);line-height:1.35}
-@media (max-width:560px){
-  .stations{gap:10px}
-  .stn{flex:0 0 calc(50% - 5px);max-width:none;min-width:0;padding:20px 8px 18px;gap:10px}
-  .stn b{font-size:17px}
-  .stn .leaf{width:52px;height:52px}.stn .leaf svg{width:28px;height:28px}
-  .extra{flex-direction:column;text-align:center;gap:14px;padding:22px 18px;border-radius:40px 12px 12px 12px}
+.what{padding:30px 0 10px;text-align:center}
+.wide{max-width:800px;margin:0 auto;padding:0 20px}
+.stations{background:var(--white);border-radius:60px 14px 14px 14px;box-shadow:var(--shadow);padding:26px 10px 24px;
+  display:grid;grid-template-columns:repeat(5,1fr)}
+.stn{display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 8px;text-align:center}
+.stn+.stn{border-inline-start:1px solid var(--line)}
+.stn b{font-weight:500;font-size:16.5px;line-height:1.35;color:var(--navy)}
+.extra{margin:30px auto 0;display:flex;flex-direction:column;align-items:center;gap:12px}
+.extra .ics{display:flex;gap:8px}
+.extra .ics .ic{width:42px;height:42px}.extra .ics svg{width:22px;height:22px}
+.extra p{font-family:var(--head);font-weight:700;font-size:clamp(20px,2.6vw,24px);line-height:1.35;color:var(--navy)}
+@media (max-width:620px){
+  .stations{grid-template-columns:repeat(6,1fr);row-gap:22px;padding:24px 8px 22px;border-radius:44px 12px 12px 12px}
+  .stn{grid-column:span 2}
+  .stn:nth-child(4){grid-column:2 / span 2}
+  .stn+.stn{border:0}
+  .stn b{font-size:15px}
 }
+
+/* חנוכה ברקע */
+.bgpat{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+.hero{position:relative;overflow:hidden}
+.hero .col{position:relative;z-index:1}
+.hero-bg{position:absolute;z-index:0;left:50%;top:150px;transform:translateX(-50%);width:min(760px,104%);pointer-events:none}
+.hero-bg .fl{animation:fl 2.2s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes fl{from{transform:scale(1)}to{transform:scale(.92,1.08)}}
+@media (prefers-reduced-motion:reduce){.hero-bg .fl{animation:none}}
 
 /* טופס */
 .rsvp{padding:46px 0 60px}
@@ -121,11 +128,35 @@ footer{text-align:center;padding:18px 20px 26px;font-size:15px;color:var(--muted
 </style>
 </head>
 <body>
+<svg class="bgpat" aria-hidden="true"><defs><pattern id="hp" width="300" height="300" patternUnits="userSpaceOnUse">
+  <g fill="none" stroke="#A8873F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".16">
+    <g transform="translate(24 40)"><path d="M0 44h60M30 44v12M20 56h20M6 44c0 8 48 8 48 0"/><path d="M4 26v18M12 26v18M20 26v18M30 18v26M40 26v18M48 26v18M56 26v18"/><path d="M30 8c3 4 3 6 0 8-3-2-3-4 0-8z"/></g>
+    <g transform="translate(200 30)"><path d="M14 0v8M2 8h24v18L14 40 2 26z"/><path d="M10 16h8"/></g>
+    <g transform="translate(70 190)"><ellipse cx="26" cy="20" rx="26" ry="18"/><path d="M4 16c8-8 36-8 44 0"/><circle cx="26" cy="20" r="4"/></g>
+    <g transform="translate(220 170)"><rect x="0" y="16" width="12" height="34" rx="2"/><path d="M6 2c4 5 4 8 0 11-4-3-4-6 0-11z"/></g>
+    <g transform="translate(160 120)"><path d="M8 0v16M0 8h16"/></g>
+    <g transform="translate(20 250)"><path d="M6 0v12M0 6h12"/></g>
+  </g></pattern></defs><rect width="100%" height="100%" fill="url(#hp)"/></svg>
 
 <div class="mosaic" aria-hidden="true"></div>
 
 <main>
   <section class="hero">
+      <svg class="hero-bg" viewBox="0 0 600 340" aria-hidden="true">
+        <defs><radialGradient id="gw"><stop offset="0" stop-color="#F4C44E" stop-opacity=".22"/><stop offset="1" stop-color="#F4C44E" stop-opacity="0"/></radialGradient></defs>
+        <ellipse cx="300" cy="120" rx="300" ry="150" fill="url(#gw)"/>
+        <g fill="none" stroke="#D8BB7C" stroke-width="7" stroke-linecap="round" opacity=".22">
+          <path d="M40 220h520"/><path d="M60 220c0 70 480 70 480 0"/><path d="M300 270v50M250 322h100"/>
+          <path d="M60 220V150M120 220V150M180 220V150M240 220V150M360 220V150M420 220V150M480 220V150M540 220V150M300 220V110"/>
+        </g>
+        <g fill="#F4C44E" opacity=".3">
+          <path class="fl" d="M300 70c10 13 11 22 0 30-11-8-10-17 0-30z"/>
+          <path class="fl" d="M540 110c9 12 10 20 0 27-10-7-9-15 0-27z"/><path class="fl" d="M480 110c9 12 10 20 0 27-10-7-9-15 0-27z"/>
+          <path class="fl" d="M420 110c9 12 10 20 0 27-10-7-9-15 0-27z"/><path class="fl" d="M360 110c9 12 10 20 0 27-10-7-9-15 0-27z"/>
+          <path class="fl" d="M240 110c9 12 10 20 0 27-10-7-9-15 0-27z"/><path class="fl" d="M180 110c9 12 10 20 0 27-10-7-9-15 0-27z"/>
+          <path class="fl" d="M120 110c9 12 10 20 0 27-10-7-9-15 0-27z"/>
+        </g>
+      </svg>
     <div class="col">
       <img class="logo" src="brand/assets/events/hanukkah/logo-geulim.png" alt="בית הספר גאולים">
       <h1><span class="t1">כל האור הזה</span><span class="t2">הוא שלנו</span></h1>
@@ -133,18 +164,18 @@ footer{text-align:center;padding:18px 20px 26px;font-size:15px;color:var(--muted
 
       <div class="info">
         <div class="cell">
-          <span class="leaf l-red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13.2c1.2 1.4 1.3 2.4.8 3.2a1 1 0 0 1-1.6 0c-.5-.8-.4-1.8.8-3.2Z" fill="currentColor" stroke="none"/><path d="M12 17.4v1.6"/></svg></span>
+          <span class="ic t-red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><path d="M12 13.2c1.2 1.4 1.3 2.4.8 3.2a1 1 0 0 1-1.6 0c-.5-.8-.4-1.8.8-3.2Z" fill="currentColor" stroke="none"/><path d="M12 17.4v1.6"/></svg></span>
           <small>יום חמישי</small>
           <b>10.12</b>
           <em>נר שביעי</em>
         </div>
         <div class="cell">
-          <span class="leaf l-olive" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h-4"/></svg></span>
+          <span class="ic t-olive" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5h-4"/></svg></span>
           <small>החל מהשעה</small>
           <b>17:00</b>
         </div>
         <div class="cell">
-          <span class="leaf l-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/><path d="M8.5 12.5h.01M15.5 12.5h.01"/></svg></span>
+          <span class="ic t-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5h4v5"/><path d="M8.5 12.5h.01M15.5 12.5h.01"/></svg></span>
           <small>בית הספר</small>
           <b>גאולים</b>
         </div>
@@ -155,33 +186,33 @@ footer{text-align:center;padding:18px 20px 26px;font-size:15px;color:var(--muted
   <section class="what">
     <div class="wide">
       <div class="stations">
-        <div class="stn s1">
-          <span class="leaf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5M12 3v2.5"/><path d="M7.5 8 9 5.5h6L16.5 8"/><rect x="7" y="8" width="10" height="11" rx="2"/><path d="M6 21h12"/><path d="M12 10.8c1.4 1.6 1.6 2.8 1 3.8a1.2 1.2 0 0 1-2 0c-.6-1-.4-2.2 1-3.8Z" fill="currentColor" stroke="none"/></svg></span>
+        <div class="stn">
+          <span class="ic t-red" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.5 3h5M12 3v2.5"/><path d="M7.5 8 9 5.5h6L16.5 8"/><rect x="7" y="8" width="10" height="11" rx="2"/><path d="M6 21h12"/><path d="M12 10.8c1.4 1.6 1.6 2.8 1 3.8a1.2 1.2 0 0 1-2 0c-.6-1-.4-2.2 1-3.8Z" fill="currentColor" stroke="none"/></svg></span>
           <b>סדנת פנסים</b>
         </div>
-        <div class="stn s2">
-          <span class="leaf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5 6 13.5h5.5l-1 8 7.5-11h-5.5z" fill="currentColor" fill-opacity=".25"/></svg></span>
+        <div class="stn">
+          <span class="ic t-olive" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13.5 2.5 6 13.5h5.5l-1 8 7.5-11h-5.5z" fill="currentColor" fill-opacity=".25"/></svg></span>
           <b>משחקי אור ומהירות</b>
         </div>
-        <div class="stn s3">
-          <span class="leaf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c5.5 2.5 8.5 5.8 8.5 9S12.5 18.5 7 21"/><path d="M7 3v18" stroke-width="1.3"/><path d="M3 12h18"/><path d="M18 9l3 3-3 3"/><path d="M3 12 1.8 10.2M3 12l-1.2 1.8"/></svg></span>
+        <div class="stn">
+          <span class="ic t-blue" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3c5.5 2.5 8.5 5.8 8.5 9S12.5 18.5 7 21"/><path d="M7 3v18" stroke-width="1.3"/><path d="M3 12h18"/><path d="M18 9l3 3-3 3"/><path d="M3 12 1.8 10.2M3 12l-1.2 1.8"/></svg></span>
           <b>חץ וקשת</b>
         </div>
-        <div class="stn s4">
-          <span class="leaf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2.5"/><path d="M9.5 9.5h5"/><path d="M10.2 9.5 9 17h6l-1.2-7.5"/><path d="M6.5 20.5h11l-1-3.5h-9z"/></svg></span>
+        <div class="stn">
+          <span class="ic t-gold" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="5.5" r="2.5"/><path d="M9.5 9.5h5"/><path d="M10.2 9.5 9 17h6l-1.2-7.5"/><path d="M6.5 20.5h11l-1-3.5h-9z"/></svg></span>
           <b>משחקי חשיבה ואסטרטגיה</b>
         </div>
-        <div class="stn s5">
-          <span class="leaf" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="12.5" width="9" height="8.5" rx="1"/><rect x="12.5" y="12.5" width="9" height="8.5" rx="1"/><rect x="7.5" y="3.5" width="9" height="9" rx="1"/></svg></span>
+        <div class="stn">
+          <span class="ic t-sky" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2.5" y="12.5" width="9" height="8.5" rx="1"/><rect x="12.5" y="12.5" width="9" height="8.5" rx="1"/><rect x="7.5" y="3.5" width="9" height="9" rx="1"/></svg></span>
           <b>משחקי עץ ענקיים</b>
         </div>
       </div>
 
       <div class="extra">
         <div class="ics" aria-hidden="true">
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="10" width="5" height="11" rx="1"/><path d="M12 2.5c2 2.3 2.3 4 1.4 5.3a1.7 1.7 0 0 1-2.8 0C9.7 6.5 10 4.8 12 2.5Z" fill="currentColor" stroke="none"/></svg></span>
-          <span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="13" rx="9" ry="7"/><path d="M4 11.5c2.5-2.6 13.5-2.6 16 0"/><path d="M8 8.6l.8 1M12 8l0 1.2M16 8.6l-.8 1"/><circle cx="12" cy="13.5" r="1.6" fill="currentColor"/></svg></span>
+          <span class="ic t-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="16" r="2.5"/></svg></span>
+          <span class="ic t-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9.5" y="10" width="5" height="11" rx="1"/><path d="M12 2.5c2 2.3 2.3 4 1.4 5.3a1.7 1.7 0 0 1-2.8 0C9.7 6.5 10 4.8 12 2.5Z" fill="currentColor" stroke="none"/></svg></span>
+          <span class="ic t-gold"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="13" rx="9" ry="7"/><path d="M4 11.5c2.5-2.6 13.5-2.6 16 0"/><path d="M8 8.6l.8 1M12 8l0 1.2M16 8.6l-.8 1"/><circle cx="12" cy="13.5" r="1.6" fill="currentColor"/></svg></span>
         </div>
         <p>שירי חנוכה, הדלקת נרות משותפת<br>וכמובן, סופגניות!</p>
       </div>
